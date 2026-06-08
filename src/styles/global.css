@@ -1,0 +1,380 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-size: 14.4px;
+  color: #0f172a;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: #1f2937;
+  background:
+    radial-gradient(circle at top left, rgba(16, 185, 129, 0.18), transparent 32%),
+    radial-gradient(circle at top right, rgba(125, 211, 252, 0.18), transparent 28%),
+    linear-gradient(135deg, #f8fffe, #eefbf6 50%, #f4f8ff);
+}
+
+.weblogo {
+  border-radius: 50%;
+  border: red 1px solid;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+[type="button"],
+[type="submit"],
+[type="reset"],
+a[href],
+summary,
+select,
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: pointer;
+}
+
+input[type="number"],
+.no-spinner {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.no-spinner::-webkit-outer-spin-button,
+.no-spinner::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* DEFAULT VISIBILITY */
+.print-only {
+  display: none !important;
+}
+
+.screen-only {
+  display: block !important;
+}
+
+/* PAGE SETUP */
+@page {
+  size: 8.5in 11in;
+  margin: 0.12in;
+}
+
+/* SCREEN MODE */
+@media screen {
+  .print-only {
+    display: none !important;
+  }
+}
+
+/* PRINT MODE */
+@media print {
+
+  /* 🔥 HARD RESET (VERY IMPORTANT) */
+  body * {
+    visibility: hidden;
+  }
+
+  /* ONLY SHOW PRINT CONTENT */
+  .print-only,
+  .print-only * {
+    visibility: visible;
+  }
+
+  /* FORCE PRINT AREA POSITION */
+  .print-only {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  /* EXTRA SAFETY: REMOVE BUTTONS */
+  button {
+    display: none !important;
+  }
+
+  html,
+  body {
+    width: 8.5in;
+    min-width: 8.5in;
+  }
+
+  body {
+    background: #ffffff;
+    color: #111827;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .screen-only {
+    display: none !important;
+  }
+
+  [data-app-shell] {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-page {
+    box-sizing: border-box;
+    width: calc(8.5in - 0.24in);
+    height: calc(11in - 0.24in - 0.01in);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-page + .print-page {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-page table {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .print-page--portrait {
+    padding: 0.14in !important;
+  }
+
+  .print-page--landscape {
+    position: relative;
+    padding: 0 !important;
+  }
+
+  .print-page--landscape .monthly-report-landscape-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(11in - 0.24in);
+    height: calc(8.5in - 0.24in);
+    padding: 0.08in;
+    transform: rotate(90deg) translateY(-100%);
+    transform-origin: top left;
+    overflow: hidden;
+  }
+
+  .income-statement-print-sheet {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    color: #111827;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .income-statement-print-header {
+    position: absolute;
+    top: 0.88in;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .income-statement-print-summary {
+    position: absolute;
+    top: 1.52in;
+    left: 0.86in;
+    width: 5.92in;
+    height: 2.35in;
+  }
+
+  .income-statement-print-label {
+    position: absolute;
+    left: 0;
+    width: 1.42in;
+    font-weight: 700;
+  }
+
+  .income-statement-print-revenue-label {
+    top: 0;
+  }
+
+  .income-statement-print-revenue-name {
+    position: absolute;
+    top: 0.29in;
+    left: 1.92in;
+    width: 2.3in;
+    font-weight: 500;
+  }
+
+  .income-statement-print-revenue-amount {
+    position: absolute;
+    top: 0.48in;
+    left: 4.46in;
+    width: 0.86in;
+    border-bottom: 1px solid #111827;
+    padding-right: 0.05in;
+    text-align: right;
+    font-weight: 500;
+  }
+
+  .income-statement-print-expenses-label {
+    top: 0.66in;
+  }
+
+  .income-statement-print-expenses {
+    position: absolute;
+    top: 0.94in;
+    left: 1.92in;
+    width: 3.95in;
+  }
+
+  .income-statement-print-expense-row {
+    display: grid;
+    grid-template-columns: 2.88in 0.92in;
+    align-items: baseline;
+    min-height: 0.16in;
+    column-gap: 0.15in;
+  }
+
+  .income-statement-print-expense-row span:last-child {
+    text-align: right;
+  }
+
+  .income-statement-print-expense-row:last-child span:last-child {
+    border-bottom: 1px solid #111827;
+  }
+
+  .income-statement-print-total-expenses {
+    position: absolute;
+    top: 1.86in;
+    left: 4.64in;
+    width: 0.86in;
+    border-bottom: 1px solid #111827;
+    text-align: right;
+    font-weight: 500;
+  }
+
+  .income-statement-print-net-label {
+    top: 1.85in;
+  }
+
+  .income-statement-print-net-amount {
+    position: absolute;
+    top: 2.05in;
+    left: 4.48in;
+    width: 0.92in;
+    border-bottom: 2px solid #111827;
+    text-align: right;
+    font-weight: 700;
+  }
+
+  .income-statement-cash-area {
+    position: absolute;
+    top: 4.05in;
+    left: 0.46in;
+    width: 6.95in;
+    height: 5.95in;
+    columns: 3.25in 2;
+    column-gap: 0.22in;
+    column-fill: auto;
+  }
+
+  .income-statement-cash-section {
+    display: inline-block;
+    width: 3.25in;
+    margin: 0 0 0.08in;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow: hidden;
+  }
+
+  .income-statement-cash-title {
+    border: 1px solid #111827;
+    border-bottom: 0;
+    background: #d9b300;
+    padding: 0.03in 0.05in;
+    font-weight: 700;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .income-statement-cash-section table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 9.5px;
+  }
+
+  .income-statement-cash-section th,
+  .income-statement-cash-section td {
+    border: 1px solid #111827;
+    height: 0.16in;
+    padding: 0.015in 0.04in;
+    vertical-align: middle;
+  }
+
+  .income-statement-cash-section th {
+    background: #6f7685;
+    color: #111827;
+    font-weight: 700;
+    text-align: center;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .income-statement-cash-currency {
+    width: 0.42in;
+    text-align: center;
+  }
+
+  .income-statement-cash-amount {
+    width: 1.43in;
+    text-align: right;
+  }
+
+  .income-statement-cash-date {
+    width: 1.2in;
+    text-align: center;
+  }
+
+  .income-statement-cash-total td {
+    height: 0.2in;
+    font-weight: 500;
+  }
+}
